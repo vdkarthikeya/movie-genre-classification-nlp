@@ -4,6 +4,14 @@ A multi-label movie genre prediction system built on **42,000+ films** from the 
 
 Built as part of the **Data Science Society (DSS) Decal** at UC Berkeley.
 
+## 🧰 Models Used at a Glance
+
+| Stage | Models |
+|-------|--------|
+| Text embeddings | `all-MiniLM-L6-v2` (384-dim), `all-mpnet-base-v2` (768-dim), `intfloat/e5-large-v2` (1024-dim) |
+| Classifiers | Logistic Regression (one-vs-rest), XGBoost, LightGBM |
+| Winner | `e5-large-v2` embeddings + Logistic Regression |
+
 ---
 
 ## 🎯 Project Goal
@@ -48,7 +56,7 @@ Best embedding: **e5-large-v2** with `title + tagline + overview` concatenation.
 
 ## 🤖 Models
 
-All models tested on MiniLM-L6-v2 embeddings, cutoff 2,000, threshold 0.25:
+The classifier comparison was run on MiniLM-L6-v2 embeddings, cutoff 2,000, threshold 0.25 (the final model then switched to e5-large-v2 embeddings with Logistic Regression):
 
 | Model | Macro F1 | Micro F1 | Training Time |
 |-------|----------|----------|---------------|
@@ -56,7 +64,7 @@ All models tested on MiniLM-L6-v2 embeddings, cutoff 2,000, threshold 0.25:
 | XGBoost | 0.5278 | 0.5965 | ~12 min |
 | LightGBM | 0.5252 | 0.5929 | ~6 min |
 
-**Why Logistic Regression won:** e5-large-v2 produces 1,024-dim vectors where genre clusters are approximately linearly separable. Tree models split one feature at a time — they need exponentially more splits to match what logistic regression captures in one hyperplane, with no accuracy gain.
+**Why Logistic Regression won:** it trained about 12x faster than XGBoost (~1 min vs ~12 min) with higher Macro F1. Sentence embeddings such as e5-large-v2 produce 1,024-dim vectors where genre clusters tend to be close to linearly separable. Tree models split one feature at a time — they need exponentially more splits to match what logistic regression captures in one hyperplane, with no accuracy gain.
 
 ---
 
