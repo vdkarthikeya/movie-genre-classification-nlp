@@ -30,6 +30,19 @@ Predict a movie's genres from its **title, tagline, and overview text** using NL
 
 ## 🛠️ Pipeline
 
+```mermaid
+flowchart TD
+    A["MovieLens + TMDB metadata<br/>about 42K films"] --> B["Clean: drop rows without overview,<br/>log-transform budget and revenue"]
+    B --> C["Multi-label targets<br/>MultiLabelBinarizer"]
+    C --> D["Genre frequency cutoff 3,000<br/>20 genres to 14"]
+    B --> E["Text: title + tagline + overview"]
+    E --> F["Sentence embeddings<br/>MiniLM, MPNet, e5-large-v2"]
+    D --> G["Train classifiers<br/>Logistic Regression, XGBoost, LightGBM"]
+    F --> G
+    G --> H["Tune decision threshold<br/>best 0.28"]
+    H --> I["Winner: e5-large-v2 + Logistic Regression"]
+```
+
 ### Preprocessing
 - Parsed semi-structured IMDb metadata fields using regex
 - Applied log transforms to `budget` and `revenue` (heavily right-skewed)
@@ -43,13 +56,13 @@ Converted movie text into dense semantic vectors using transformer models:
 |-------|-----------|-------|
 | `all-MiniLM-L6-v2` | 384 | Fast, less semantic depth |
 | `all-mpnet-base-v2` | 768 | Balanced speed/quality |
-| `intfloat/e5-large-v2` | 1024 | Best performance — captures storyline, tone, and theme |
+| `intfloat/e5-large-v2` | 1024 | Best performance, captures storyline, tone, and theme |
 
 Best embedding: **e5-large-v2** with `title + tagline + overview` concatenation.
 
 ### Class Imbalance Treatment
-- Applied a **genre frequency cutoff of 3,000** — reduced from 20 to 14 genres
-- Compared cutoff vs. weight rebalancing vs. both — cutoff alone performed best
+- Applied a **genre frequency cutoff of 3,000**, reduced from 20 to 14 genres
+- Compared cutoff vs. weight rebalancing vs. both, cutoff alone performed best
 - Threshold tuning: optimal decision threshold of **0.28** to balance precision/recall
 
 ---
@@ -64,7 +77,7 @@ The classifier comparison was run on MiniLM-L6-v2 embeddings, cutoff 2,000, thre
 | XGBoost | 0.5278 | 0.5965 | ~12 min |
 | LightGBM | 0.5252 | 0.5929 | ~6 min |
 
-**Why Logistic Regression won:** it trained about 12x faster than XGBoost (~1 min vs ~12 min) with higher Macro F1. Sentence embeddings such as e5-large-v2 produce 1,024-dim vectors where genre clusters tend to be close to linearly separable. Tree models split one feature at a time — they need exponentially more splits to match what logistic regression captures in one hyperplane, with no accuracy gain.
+**Why Logistic Regression won:** it trained about 12x faster than XGBoost (~1 min vs ~12 min) with higher Macro F1. Sentence embeddings such as e5-large-v2 produce 1,024-dim vectors where genre clusters tend to be close to linearly separable. Tree models split one feature at a time and need exponentially more splits to match what logistic regression captures in one hyperplane, with no accuracy gain.
 
 ---
 
@@ -79,7 +92,7 @@ The classifier comparison was run on MiniLM-L6-v2 embeddings, cutoff 2,000, thre
 
 **Per-genre highlights:**
 - Best: Documentary (0.795), Horror (0.744), Drama (0.738)
-- Hardest: Adventure (0.502) — heavily overlaps with Action, Drama, and Sci-Fi
+- Hardest: Adventure (0.502), heavily overlaps with Action, Drama, and Sci-Fi
 
 ---
 
@@ -101,5 +114,5 @@ The classifier comparison was run on MiniLM-L6-v2 embeddings, cutoff 2,000, thre
 ## 👥 Authors
 
 **Dhana Karthikeya Ventrapragada**, Dominic, Ian, Patrick, Heesung  
-UC Berkeley — Data Science Society (DSS) Decal, Spring 2026  
+UC Berkeley, Data Science Society (DSS) Decal, Spring 2026  
 TA: Sameer · Tutor: Chris
