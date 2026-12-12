@@ -87,8 +87,8 @@ The classifier comparison was run on MiniLM-L6-v2 embeddings, cutoff 2,000, thre
 
 | Metric | Score |
 |--------|-------|
-| Micro F1 | **0.6825** |
-| Macro F1 | **0.6608** |
+| Micro F1 | **0.6715** |
+| Macro F1 | **0.6473** |
 
 **Per-genre highlights:**
 - Best: Documentary (0.795), Horror (0.744), Drama (0.738)
