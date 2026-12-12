@@ -14,6 +14,12 @@ Built as part of the **Data Science Society (DSS) Decal** at UC Berkeley.
 
 ---
 
+<p align="center"><img src="docs/model-progression.webp" alt="Bar chart of Micro and Macro F1 across five setups, rising from MiniLM with cutoff 2000 to e5-large with cutoff 3000 and threshold 0.28" width="800"></p>
+
+Each step in the notebook, from the first MiniLM run to the final setup. The last pair of bars is the final model (Micro 0.6715, Macro 0.6473).
+
+---
+
 ## 🎯 Project Goal
 
 Predict a movie's genres from its **title, tagline, and overview text** using NLP embeddings and multi-label classification. The core challenge: movies belong to multiple genres simultaneously, and the genre distribution is highly imbalanced.
