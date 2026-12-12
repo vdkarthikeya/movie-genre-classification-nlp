@@ -29,7 +29,7 @@ Predict a movie's genres from its **title, tagline, and overview text** using NL
 ## 📂 Dataset
 
 - **Source:** MovieLens + TMDB metadata (~42,324 films after cleaning)
-- **Target:** Multi-label genre tags (20 genres → filtered to 14 after cutoff)
+- **Target:** Multi-label genre tags (a frequency cutoff of 3,000 keeps the 10 genres with more than 3,000 films)
 - **Key features:** `overview` (primary NLP feature), `title`, `tagline`, `budget`, `revenue`, `release_date`
 
 ---
@@ -40,7 +40,7 @@ Predict a movie's genres from its **title, tagline, and overview text** using NL
 flowchart TD
     A["MovieLens + TMDB metadata<br/>about 42K films"] --> B["Clean: drop rows without overview,<br/>log-transform budget and revenue"]
     B --> C["Multi-label targets<br/>MultiLabelBinarizer"]
-    C --> D["Genre frequency cutoff 3,000<br/>20 genres to 14"]
+    C --> D["Genre frequency cutoff 3,000<br/>keeps 10 genres"]
     B --> E["Text: title + tagline + overview"]
     E --> F["Sentence embeddings<br/>MiniLM, MPNet, e5-large-v2"]
     D --> G["Train classifiers<br/>Logistic Regression, XGBoost, LightGBM"]
@@ -67,7 +67,7 @@ Converted movie text into dense semantic vectors using transformer models:
 Best embedding: **e5-large-v2** with `title + tagline + overview` concatenation.
 
 ### Class Imbalance Treatment
-- Applied a **genre frequency cutoff of 3,000**, reduced from 20 to 14 genres
+- Applied a **genre frequency cutoff of 3,000**, which keeps the 10 genres with more than 3,000 films in the notebook run
 - Compared cutoff vs. weight rebalancing vs. both, cutoff alone performed best
 - Threshold tuning: optimal decision threshold of **0.28** to balance precision/recall
 
